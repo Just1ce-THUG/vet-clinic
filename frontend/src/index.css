@@ -1,0 +1,43 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: whitesmoke;
+  color: darkslategray;
+}
+
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 24px;
+  background: white;
+  border-radius: 12px;
+}
+
+h1 {
+  margin-top: 0;
+  color: purple;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px;
+  border-bottom: 1px solid lightgray;
+  text-align: left;
+}
+
+th {
+  background: lavender;
+}
+
+.error {
+  color: firebrick;
+}

@@ -1,0 +1,16 @@
+/* Фон всей страницы. Чтобы сменить цвет, поменяй значение после двоеточия. */
+body {
+  background-color: #f7f1e7;
+}
+/*.table {*/
+/*  --bs-table-bg: #fffaf0;*/
+/*  --bs-table-hover-bg: #f3eadb;*/
+/*}*/
+
+/*.table thead {*/
+/*  --bs-table-bg: #eaddc8;*/
+/*}*/
+
+.text-purple {
+  color: #6d28d9;
+}

@@ -1,0 +1,34 @@
+name: vet-clinic
+
+services:
+  app:
+    build: .
+    image: vet-clinic:local
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/vetclinic
+      DB_USER: vetuser
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: vetclinic
+      POSTGRES_USER: vetuser
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - vetclinic_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "vetuser", "-d", "vetclinic"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  vetclinic_data:
