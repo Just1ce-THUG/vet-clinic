@@ -88,7 +88,7 @@ public class PetService {
     public void addOwner(Long pet_id, Long owner_id) {
         transactionHelper.executeInTransaction(session -> {
             String sql = """
-                    INSERT INTO pet_owners (pet_id, owner_id)
+                    INSERT INTO public.pet_owners (pet_id, owner_id)
                     VALUES (:pet_id, :owner_id);
                     """;
             session.createNativeQuery(sql, Void.class)

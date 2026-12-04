@@ -32,6 +32,7 @@ public class HibernateConfiguration {
                 .setProperty("hibernate.connection.username", dbUser)
                 .setProperty("hibernate.connection.password", dbPassword)
                 .setProperty("hibernate.show_sql", "true")
+                .setProperty("hibernate.default_schema", "public")
                 .setProperty("hibernate.hbm2ddl.auto", "update");
 
         return configuration.buildSessionFactory();
